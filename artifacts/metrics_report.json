@@ -1,0 +1,282 @@
+{
+  "dataset_summary": {
+    "total_transactions": 18000,
+    "unique_accounts": 600,
+    "unique_merchants": 120,
+    "unique_devices": 1193,
+    "unique_ips": 1809,
+    "total_volume": 5883674.82,
+    "mean_amount": 326.87082333333336,
+    "median_amount": 67.08,
+    "p95_amount": 372.4344999999998,
+    "fraud_count": 810,
+    "fraud_rate": 0.045,
+    "fraud_type_counts": {
+      "legitimate": 17190,
+      "mule_ring": 164,
+      "card_testing_burst": 139,
+      "account_takeover": 138,
+      "structuring_smurfing": 100,
+      "impossible_travel": 90,
+      "unseen_coordinated_micro_burst": 90,
+      "unseen_crypto_drain": 89
+    }
+  },
+  "split": {
+    "train_rows": 13500,
+    "test_rows": 4500,
+    "train_fraud_count": 512,
+    "test_fraud_count": 298
+  },
+  "models": {
+    "tabular_ml": {
+      "roc_auc": 1.0,
+      "pr_auc": 0.9998,
+      "precision": 1.0,
+      "recall": 0.6946,
+      "f1": 0.8198,
+      "confusion_matrix": [
+        [
+          4202,
+          0
+        ],
+        [
+          91,
+          207
+        ]
+      ]
+    },
+    "deep_anomaly": {
+      "roc_auc": 0.9531,
+      "pr_auc": 0.8096,
+      "precision": 0.5947,
+      "recall": 0.7584,
+      "f1": 0.6667,
+      "confusion_matrix": [
+        [
+          4048,
+          154
+        ],
+        [
+          72,
+          226
+        ]
+      ]
+    },
+    "graph_ml": {
+      "roc_auc": 0.9137,
+      "pr_auc": 0.7064,
+      "precision": 0.1529,
+      "recall": 0.9866,
+      "f1": 0.2647,
+      "confusion_matrix": [
+        [
+          2573,
+          1629
+        ],
+        [
+          4,
+          294
+        ]
+      ]
+    },
+    "fraudshield_ensemble": {
+      "roc_auc": 0.9985,
+      "pr_auc": 0.9756,
+      "precision": 0.9138,
+      "recall": 0.9966,
+      "f1": 0.9535,
+      "confusion_matrix": [
+        [
+          4174,
+          28
+        ],
+        [
+          1,
+          297
+        ]
+      ]
+    }
+  },
+  "unseen_fraud_benchmark": {
+    "count": 179,
+    "ml_recall_at_0_50": 0.4972,
+    "anomaly_recall_at_0_55": 0.6034,
+    "graph_recall_at_0_50": 0.9777,
+    "ensemble_recall_at_high": 1.0,
+    "ensemble_recall_at_medium": 1.0
+  },
+  "by_fraud_type": {
+    "account_takeover": {
+      "count": 33,
+      "avg_fraud_probability": 0.9873,
+      "avg_anomaly_probability": 0.9941,
+      "avg_graph_probability": 0.9523,
+      "flagged_rate_medium": 1.0,
+      "flagged_rate_high": 1.0
+    },
+    "card_testing_burst": {
+      "count": 20,
+      "avg_fraud_probability": 0.9997,
+      "avg_anomaly_probability": 0.953,
+      "avg_graph_probability": 0.9996,
+      "flagged_rate_medium": 1.0,
+      "flagged_rate_high": 1.0
+    },
+    "impossible_travel": {
+      "count": 20,
+      "avg_fraud_probability": 0.8751,
+      "avg_anomaly_probability": 0.851,
+      "avg_graph_probability": 0.7709,
+      "flagged_rate_medium": 1.0,
+      "flagged_rate_high": 0.95
+    },
+    "legitimate": {
+      "count": 4202,
+      "avg_fraud_probability": 0.1505,
+      "avg_anomaly_probability": 0.2004,
+      "avg_graph_probability": 0.3244,
+      "flagged_rate_medium": 0.0081,
+      "flagged_rate_high": 0.0067
+    },
+    "mule_ring": {
+      "count": 30,
+      "avg_fraud_probability": 0.9719,
+      "avg_anomaly_probability": 0.99,
+      "avg_graph_probability": 0.9037,
+      "flagged_rate_medium": 1.0,
+      "flagged_rate_high": 1.0
+    },
+    "structuring_smurfing": {
+      "count": 16,
+      "avg_fraud_probability": 0.8661,
+      "avg_anomaly_probability": 0.9529,
+      "avg_graph_probability": 0.5476,
+      "flagged_rate_medium": 1.0,
+      "flagged_rate_high": 1.0
+    },
+    "unseen_coordinated_micro_burst": {
+      "count": 90,
+      "avg_fraud_probability": 0.7851,
+      "avg_anomaly_probability": 0.3615,
+      "avg_graph_probability": 0.9138,
+      "flagged_rate_medium": 1.0,
+      "flagged_rate_high": 1.0
+    },
+    "unseen_crypto_drain": {
+      "count": 89,
+      "avg_fraud_probability": 0.8955,
+      "avg_anomaly_probability": 0.996,
+      "avg_graph_probability": 0.5394,
+      "flagged_rate_medium": 1.0,
+      "flagged_rate_high": 1.0
+    }
+  },
+  "feature_importances": {
+    "amount_ratio_to_median": 0.4482,
+    "shared_device_accounts": 0.2127,
+    "is_international": 0.1533,
+    "log_amount": 0.1299,
+    "amount_sum_24h_log": 0.0354,
+    "is_high_risk_country": 0.01,
+    "recipient_in_degree": 0.0047,
+    "acc_clustering": 0.0035,
+    "is_new_country_for_account": 0.0006,
+    "acc_degree": 0.0005,
+    "amount_zscore_account": 0.0004,
+    "time_since_prev_tx_log": 0.0002,
+    "category_idx": 0.0001,
+    "hour_sin": 0.0001,
+    "is_new_device_for_account": 0.0001,
+    "acc_pagerank": 0.0001,
+    "country_idx": 0.0,
+    "tx_velocity_1h": 0.0,
+    "tx_velocity_24h": 0.0,
+    "is_night_tx": 0.0,
+    "channel_idx": 0.0,
+    "is_high_risk_category": 0.0,
+    "is_ring_member": 0.0,
+    "hour_cos": 0.0,
+    "is_structuring_range": 0.0,
+    "is_weekend": 0.0,
+    "is_impossible_travel": 0.0,
+    "shared_ip_accounts": 0.0,
+    "acc_component_size": 0.0
+  },
+  "training_curves": {
+    "autoencoder_loss": [
+      0.14004,
+      0.09178,
+      0.0736,
+      0.05582,
+      0.0412,
+      0.03713,
+      0.03417,
+      0.03172,
+      0.02971,
+      0.02836,
+      0.02726,
+      0.02647,
+      0.02572,
+      0.02521,
+      0.0246,
+      0.02422,
+      0.02393,
+      0.02369,
+      0.02348,
+      0.02324,
+      0.02302,
+      0.02282,
+      0.02266,
+      0.02258,
+      0.02228
+    ],
+    "graphsage_loss": [
+      0.8584,
+      0.79248,
+      0.74076,
+      0.69153,
+      0.65092,
+      0.60906,
+      0.57634,
+      0.53309,
+      0.50182,
+      0.46559,
+      0.43473,
+      0.39751,
+      0.37597,
+      0.3425,
+      0.31927,
+      0.28694,
+      0.26356,
+      0.23976,
+      0.21859,
+      0.19657,
+      0.18806,
+      0.1781,
+      0.16722,
+      0.16985,
+      0.13682,
+      0.13584,
+      0.14118,
+      0.11774,
+      0.09937,
+      0.10276,
+      0.09198,
+      0.09693,
+      0.09785,
+      0.10377,
+      0.0946,
+      0.08661,
+      0.07865,
+      0.08029,
+      0.07012,
+      0.07984,
+      0.05712,
+      0.07239,
+      0.06214,
+      0.06805,
+      0.0571
+    ]
+  }
+}

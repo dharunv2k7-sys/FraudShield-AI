@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+ENV/
+build/
+dist/
+*.egg-info/
+
+# Artifacts & generated large binaries (keep sample configs/reports if small, ignore heavy checkpoints)
+artifacts/*.pt
+artifacts/*.joblib
+artifacts/*.pkl
+artifacts/*.parquet
+data/*.csv
+data/*.parquet
+
+# Logs & caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.log
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
